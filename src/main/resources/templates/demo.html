@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${title})}"></head>
+<body>
+<nav th:replace="~{layout :: menu}"></nav>
+<h1 th:text="${title}">Demo</h1>
+<table>
+    <tr th:each="row : ${rows}">
+        <td><code th:text="${row.key}"></code></td>
+        <td th:text="${row.value}"></td>
+    </tr>
+</table>
+</body>
+</html>

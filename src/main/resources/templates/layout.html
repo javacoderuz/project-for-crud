@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- Ishlatish: <head th:replace="~{layout :: head('Sarlavha')}"></head> -->
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <title th:text="${title}">Title</title>
+    <link rel="stylesheet" th:href="@{/static/style.css}">
+</head>
+<body>
+<nav th:fragment="menu">
+    <a th:href="@{/links}" th:text="#{menu.links}">Links</a>
+    <a th:href="@{/scopes}">Scopes</a>
+    <a th:href="@{/spel}">SpEL</a>
+    <span th:if="${visits}">[[#{link.visits}]]: [[${visits}]]</span>
+    <span class="langs">
+        <a href="?lang=uz">UZ</a> <a href="?lang=ru">RU</a> <a href="?lang=en">EN</a>
+    </span>
+</nav>
+</body>
+</html>

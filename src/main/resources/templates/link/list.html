@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(#{menu.links})}"></head>
+<body>
+<nav th:replace="~{layout :: menu}"></nav>
+
+<h1 th:text="#{menu.links}">Links</h1>
+<p class="success" th:if="${success}" th:text="#{${success}}"></p>
+
+<form th:action="@{/links}" method="get">
+    <input type="search" name="search" th:value="${search}">
+    <button th:text="#{link.search}">Search</button>
+</form>
+<p><a th:href="@{/links/new}" th:text="#{link.new}">New</a></p>
+
+<p th:if="${#lists.isEmpty(links)}" th:text="#{link.empty}">Empty</p>
+<table th:unless="${#lists.isEmpty(links)}">
+    <tr>
+        <th>#</th>
+        <th th:text="#{link.title}">Title</th>
+        <th th:text="#{link.link}">Link</th>
+        <th th:text="#{link.file}">File</th>
+        <th></th>
+    </tr>
+    <tr th:each="l, stat : ${links}">
+        <td th:text="${stat.count}"></td>
+        <td><a th:href="@{/links/{id}(id=${l.id})}" th:text="${l.title}"></a></td>
+        <td><a th:href="${l.link}" th:text="${#strings.abbreviate(l.link, 50)}" target="_blank" rel="noopener"></a></td>
+        <td><a th:if="${l.fileName}" th:href="@{/links/{id}/download(id=${l.id})}" th:text="#{link.download}"></a></td>
+        <td>
+            <a th:href="@{/links/{id}/edit(id=${l.id})}" th:text="#{link.edit}">Edit</a>
+            <form class="inline" method="post" th:action="@{/links/{id}/delete(id=${l.id})}"
+                  th:data-confirm="#{link.delete.confirm}" onsubmit="return confirm(this.dataset.confirm)">
+                <button th:text="#{link.delete}">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<p th:if="${pages > 1}">
+    <th:block th:each="p : ${#numbers.sequence(1, pages)}">
+        <b th:if="${p == page}" th:text="${p}"></b>
+        <a th:unless="${p == page}" th:href="@{/links(page=${p}, search=${search})}" th:text="${p}"></a>
+    </th:block>
+</p>
+</body>
+</html>

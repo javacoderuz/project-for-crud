@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(#{error.title})}"></head>
+<body>
+<nav th:replace="~{layout :: menu}"></nav>
+<h1>[[#{error.title}]] [[${status}]]</h1>
+<p class="error" th:text="${message}"></p>
+<p><code th:text="${path}"></code></p>
+<a th:href="@{/links}" th:text="#{link.back}">Back</a>
+</body>
+</html>

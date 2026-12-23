@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${link.title})}"></head>
+<body>
+<nav th:replace="~{layout :: menu}"></nav>
+
+<p class="success" th:if="${success}" th:text="#{${success}}"></p>
+<div th:object="${link}">
+    <h1 th:text="*{title}">Title</h1>
+    <p><a th:href="*{link}" th:text="*{link}" target="_blank" rel="noopener"></a></p>
+    <p th:text="*{description}"></p>
+    <p th:if="*{fileName}">
+        <a th:href="@{/links/{id}/download(id=*{id})}">[[#{link.download}]]: [[*{originalName}]]</a>
+    </p>
+    <a th:href="@{/links/{id}/edit(id=*{id})}" th:text="#{link.edit}">Edit</a>
+</div>
+<p><a th:href="@{/links}" th:text="#{link.back}">Back</a></p>
+</body>
+</html>
